@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="@color/black"
+    android:layout_height="match_parent"
+    tools:context=".ui.view.activity.MainActivity">
+
+    <include
+        layout="@layout/title_logo"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:id="@+id/titleLogo" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/estrenos"
+        app:layout_constraintTop_toBottomOf="@id/titleLogo"
+        android:padding="8dp"
+        android:textSize="20sp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:text="@string/estrenos"
+        android:textColor="@color/white"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/rvEstrenos"
+        tools:listitem="@layout/poster"
+        app:layout_constraintTop_toBottomOf="@id/estrenos"
+        android:orientation="horizontal"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/populares"
+        app:layout_constraintTop_toBottomOf="@id/rvEstrenos"
+        android:padding="8dp"
+        android:textSize="20sp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:text="@string/populares"
+        android:textColor="@color/white"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/rvPopulares"
+        tools:listitem="@layout/poster"
+        app:layout_constraintTop_toBottomOf="@id/populares"
+        android:orientation="horizontal"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/recomendadas"
+        app:layout_constraintTop_toBottomOf="@id/rvPopulares"
+        android:padding="8dp"
+        android:textSize="20sp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:text="@string/recomendadas"
+        android:textColor="@color/white"/>
+
+    <RadioGroup
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/rgButton"
+        android:paddingLeft="8dp"
+        android:checkedButton="@id/rbIdioma"
+        app:layout_constraintTop_toBottomOf="@id/recomendadas"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:id="@+id/rbIdioma"
+            android:textAllCaps="false"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:layout_marginRight="8dp"
+            android:textSize="12sp"
+            android:textColor="@color/black"
+            android:background="@drawable/radio_button_tag"
+            android:button="@drawable/radio_button_tag"
+            android:text="@string/espaniol" />
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:id="@+id/rbLanzamientos"
+            android:layout_height="32dp"
+            android:textAllCaps="false"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:background="@drawable/radio_button_tag"
+            android:button="@drawable/radio_button_tag"
+            android:text="@string/lanzamientos" />
+    </RadioGroup>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/rvRecomendadas"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/rgButton"
+        tools:listitem="@layout/poster"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
