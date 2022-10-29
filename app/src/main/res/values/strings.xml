@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Rappi Movies</string>
+    <string name="estrenos">Próximos estrenos</string>
+    <string name="populares">Populares</string>
+    <string name="recomendadas">Recomendadas para tí</string>
+    <string name="espaniol">En Español</string>
+    <string name="lanzamientos">Lanzamientos en {XXXX}</string>
+    <string name="str_logo">logo</string>
+</resources>
