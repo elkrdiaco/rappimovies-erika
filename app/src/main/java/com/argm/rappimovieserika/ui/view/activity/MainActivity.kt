@@ -4,47 +4,40 @@ import android.content.Intent
 import android.graphics.Typeface
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Observer
 import com.argm.rappimovieserika.R
 import com.argm.rappimovieserika.databinding.ActivityHome01Binding
+import com.argm.rappimovieserika.ui.view.adapter.MovieAdapter
+import com.argm.rappimovieserika.ui.viewModel.MovieTopRatedViewModel
+import com.argm.rappimovieserika.ui.viewModel.MovieUpcomingViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHome01Binding
+    private val movieTopRatedViewModel: MovieTopRatedViewModel by viewModels()
+    private val movieUpcomingViewModel: MovieUpcomingViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityHome01Binding.inflate(layoutInflater)
         val view = binding.root
         setContentView(view)
         binding.rgButton.setOnCheckedChangeListener { radioGroup, i ->
-            val detail = Intent(view.context, DetailActivity::class.java)
-            view.context.startActivity(detail)
-            when (radioGroup.checkedRadioButtonId){
-                R.id.rbIdioma -> {
-                    binding.rbIdioma.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
-                    binding.rbLanzamientos.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
 
-                    binding.rbIdioma.setTextColor(ContextCompat.getColor(view.context,
-                        R.color.black
-                    ))
-                    binding.rbLanzamientos.setTextColor(ContextCompat.getColor(view.context,
-                        R.color.white
-                    ))
-                }
-                R.id.rbLanzamientos -> {
-                    binding.rbIdioma.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
-                    binding.rbLanzamientos.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
-
-                    binding.rbIdioma.setTextColor(ContextCompat.getColor(view.context,
-                        R.color.white
-                    ))
-                    binding.rbLanzamientos.setTextColor(ContextCompat.getColor(view.context,
-                        R.color.black
-                    ))
-
-                }
-            }
         }
+
+        movieTopRatedViewModel.onCreate()
+        movieUpcomingViewModel.onCreate()
+
+        movieTopRatedViewModel.movies.observe(this, Observer {
+            binding.rvPopulares.adapter = MovieAdapter(movieTopRatedViewModel.movies.value!!)
+        })
+
+        movieUpcomingViewModel.movies.observe(this, Observer {
+            binding.rvEstrenos.adapter = MovieAdapter(movieUpcomingViewModel.movies.value!!)
+        })
     }
 }

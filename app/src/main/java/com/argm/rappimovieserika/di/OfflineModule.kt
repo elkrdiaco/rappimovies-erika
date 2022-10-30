@@ -25,4 +25,8 @@ object OfflineModule {
     @Singleton
     @Provides
     fun provideMovieDao(db: DataBase) = db.getMoviesDao()
+
+    @Singleton
+    @Provides
+    fun provideVideoDao(db: DataBase) = db.getVideosForIdMovie()
 }

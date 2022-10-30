@@ -1,16 +1,21 @@
 package com.argm.rappimovieserika.data.online
 
+import com.argm.rappimovieserika.core.Constants
 import com.argm.rappimovieserika.data.model.MovieModel
 import com.argm.rappimovieserika.data.model.MoviesModel
+import com.argm.rappimovieserika.data.model.VideoModel
+import com.argm.rappimovieserika.data.model.VideosModel
 import com.argm.rappimovieserika.data.online.client.MovieClient
+import com.argm.rappimovieserika.data.online.client.VideoClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import retrofit2.http.Url
 import java.lang.Exception
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class ApiService @Inject constructor(private val apiMovie : MovieClient){
+class ApiService @Inject constructor(private val apiMovie : MovieClient, private val apiVideo: VideoClient){
     /**
      * Obtener las peliculas mas populares
      */
@@ -36,6 +41,20 @@ class ApiService @Inject constructor(private val apiMovie : MovieClient){
                 emptyList<MovieModel>() as MoviesModel
             }
         }
-
+    }
+    /**
+     * Obtener los videos que pertenecen a un ID
+     */
+    suspend fun getVideosForID(idMovie: Int): VideosModel {
+        return withContext(Dispatchers.IO){
+            try{
+                var url = Constants.URL_GET_VIDEO
+                url = url.replace(Constants.KEY_REPLACE_GET_VIDEO, idMovie.toString())
+                val response = apiVideo.getVideosForId(url)
+                (response.body() ?: emptyList<VideoModel>()) as VideosModel
+            }catch (e:Exception){
+                emptyList<VideoModel>() as VideosModel
+            }
+        }
     }
 }

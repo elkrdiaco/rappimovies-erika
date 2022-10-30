@@ -14,7 +14,7 @@ class MovieTopRatedViewModel @Inject constructor(
     private val movieCU : MovieTopRatedCU
 ) : ViewModel() {
     //LiveData
-    val moviesModel = MutableLiveData<List<Movie>>()
+    val movies = MutableLiveData<List<Movie>>()
     val isLoading =  MutableLiveData<Boolean>()
 
     fun onCreate() {
@@ -22,7 +22,7 @@ class MovieTopRatedViewModel @Inject constructor(
             isLoading.postValue(true)
             val result = movieCU()
             if (!result.isNullOrEmpty()) {
-                moviesModel.postValue(result)
+                movies.postValue(result)
             }
             isLoading.postValue(false)
         }
