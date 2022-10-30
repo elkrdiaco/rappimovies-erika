@@ -42,6 +42,34 @@ class ApiService @Inject constructor(private val apiMovie : MovieClient, private
             }
         }
     }
+
+    /**
+     * Obtener las peliculas en Recien Reproducidas
+     */
+    suspend fun getMoviesNowPlaying(): MoviesModel {
+        return withContext(Dispatchers.IO){
+            try{
+                val response = apiMovie.getMoviesNowPlaying()
+                (response.body() ?: emptyList<MovieModel>()) as MoviesModel
+            }catch (e:Exception){
+                emptyList<MovieModel>() as MoviesModel
+            }
+        }
+    }
+
+    /**
+     * Obtener las peliculas en Populares
+     */
+    suspend fun getMoviesPopular(): MoviesModel {
+        return withContext(Dispatchers.IO){
+            try{
+                val response = apiMovie.getMoviesPopular()
+                (response.body() ?: emptyList<MovieModel>()) as MoviesModel
+            }catch (e:Exception){
+                emptyList<MovieModel>() as MoviesModel
+            }
+        }
+    }
     /**
      * Obtener los videos que pertenecen a un ID
      */

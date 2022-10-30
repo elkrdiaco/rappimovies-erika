@@ -10,4 +10,8 @@ interface MovieClient {
     suspend fun getMoviesUpcoming(): Response<MoviesModel>
     @GET(Constants.URL_MOVIES_TOP_RATED)
     suspend fun getMoviesTopRated(): Response<MoviesModel>
+    @GET(Constants.URL_MOVIES_NOW_PLAYING)
+    suspend fun getMoviesNowPlaying(): Response<MoviesModel>
+    @GET(Constants.URL_MOVIES_POPULAR)
+    suspend fun getMoviesPopular(): Response<MoviesModel>
 }

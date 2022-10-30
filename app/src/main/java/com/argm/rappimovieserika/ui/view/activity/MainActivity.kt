@@ -10,6 +10,8 @@ import androidx.lifecycle.Observer
 import com.argm.rappimovieserika.R
 import com.argm.rappimovieserika.databinding.ActivityHome01Binding
 import com.argm.rappimovieserika.ui.view.adapter.MovieAdapter
+import com.argm.rappimovieserika.ui.viewModel.MovieNowPlayingViewModel
+import com.argm.rappimovieserika.ui.viewModel.MoviePopularViewModel
 import com.argm.rappimovieserika.ui.viewModel.MovieTopRatedViewModel
 import com.argm.rappimovieserika.ui.viewModel.MovieUpcomingViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -19,6 +21,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHome01Binding
     private val movieTopRatedViewModel: MovieTopRatedViewModel by viewModels()
     private val movieUpcomingViewModel: MovieUpcomingViewModel by viewModels()
+    private val moviePopularViewModel: MoviePopularViewModel by viewModels()
+    private val movieNowPlayingViewModel: MovieNowPlayingViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +35,8 @@ class MainActivity : AppCompatActivity() {
 
         movieTopRatedViewModel.onCreate()
         movieUpcomingViewModel.onCreate()
+        movieNowPlayingViewModel.onCreate()
+        moviePopularViewModel.onCreate()
 
         movieTopRatedViewModel.movies.observe(this, Observer {
             binding.rvPopulares.adapter = MovieAdapter(movieTopRatedViewModel.movies.value!!)
@@ -39,5 +45,7 @@ class MainActivity : AppCompatActivity() {
         movieUpcomingViewModel.movies.observe(this, Observer {
             binding.rvEstrenos.adapter = MovieAdapter(movieUpcomingViewModel.movies.value!!)
         })
+
+
     }
 }
