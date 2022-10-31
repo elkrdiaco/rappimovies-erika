@@ -11,13 +11,15 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="8dp"
-        app:cardCornerRadius="15dp"
+        app:cardCornerRadius="10dp"
         app:cardElevation="4dp">
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/imgPoster"
-            android:layout_width="138dp"
-            android:layout_height="180dp"
+            android:transitionName="imgPoster"
+            android:layout_width="180dp"
+            android:scaleType="centerCrop"
+            android:layout_height="250dp"
             android:src="@drawable/poster" />
 
     </com.google.android.material.card.MaterialCardView>
