@@ -4,7 +4,7 @@ object Constants {
     const val URL_API = "https://api.themoviedb.org/3/"
 
     //DB
-    const val VERSION_SQLITE = 3
+    const val VERSION_SQLITE = 1
     const val NAME_DB = "rappi_movies"
 
     //API
@@ -16,8 +16,8 @@ object Constants {
     const val URL_MOVIES_TOP_RATED = URL_API + "movie/top_rated?api_key=$API_KEY"
     const val URL_MOVIES_UPCOMING = URL_API + "movie/upcoming?api_key=$API_KEY"
     const val URL_MOVIES_POPULAR = URL_API + "movie/popular?api_key=$API_KEY"
-    const val URL_MOVIES_NOW_PLAYING = URL_API + "movie/now_playing?api_key=$API_KEY"
-    const val URL_GET_VIDEO = URL_API + "/movie/{movie_id}/videos?api_key=$API_KEY"
+    const val URL_MOVIES_YEAR = URL_API + "search/movie?api_key=$API_KEY&query=2013"
+    const val URL_GET_VIDEO = URL_API + "movie/{movie_id}/videos?api_key=$API_KEY"
     const val KEY_REPLACE_GET_VIDEO = "{movie_id}"
     const val URL_PATH_POSTER = "https://image.tmdb.org/t/p/w600_and_h900_bestv2/"
     const val URL_YOUTUBE = "https://www.youtube.com/watch?v="
@@ -26,5 +26,5 @@ object Constants {
     const val TYPE_MOVIES_TOP_RATED = 0
     const val TYPE_MOVIES_UPCOMING = 1
     const val TYPE_MOVIES_POPULAR = 2
-    const val TYPE_MOVIES_NOW_PLAYING = 3
+    const val TYPE_MOVIES_YEAR = 3
 }

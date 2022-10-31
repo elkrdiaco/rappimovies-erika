@@ -32,9 +32,9 @@ class MovieRepository  @Inject constructor(
             }catch (e: Exception){
                 emptyList()
             }
-        }else if (type_movies==Constants.TYPE_MOVIES_NOW_PLAYING){
+        }else if (type_movies==Constants.TYPE_MOVIES_YEAR){
             return try {
-                (api.getMoviesNowPlaying()).results.map { it.toDomain(type_movies) }
+                (api.getMoviesYear()).results.map { it.toDomain(type_movies) }
             }catch (e: Exception){
                 emptyList()
             }

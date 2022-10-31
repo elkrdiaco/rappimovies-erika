@@ -24,7 +24,7 @@ class MovieNowPlayingViewModel @Inject constructor(
             isLoading.postValue(true)
             val result = movieCU()
             if (!result.isNullOrEmpty()) {
-                movies.postValue(result)
+                movies.postValue(result.subList(0,6))
             }
             isLoading.postValue(false)
         }

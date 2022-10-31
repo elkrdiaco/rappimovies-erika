@@ -46,10 +46,10 @@ class ApiService @Inject constructor(private val apiMovie : MovieClient, private
     /**
      * Obtener las peliculas en Recien Reproducidas
      */
-    suspend fun getMoviesNowPlaying(): MoviesModel {
+    suspend fun getMoviesYear(): MoviesModel {
         return withContext(Dispatchers.IO){
             try{
-                val response = apiMovie.getMoviesNowPlaying()
+                val response = apiMovie.getMoviesYear()
                 (response.body() ?: emptyList<MovieModel>()) as MoviesModel
             }catch (e:Exception){
                 emptyList<MovieModel>() as MoviesModel
