@@ -13,8 +13,8 @@ import androidx.lifecycle.Observer
 import com.argm.rappimovieserika.R
 import com.argm.rappimovieserika.databinding.ActivityHome01Binding
 import com.argm.rappimovieserika.ui.view.adapter.MovieAdapter
-import com.argm.rappimovieserika.ui.viewModel.MovieNowPlayingViewModel
-import com.argm.rappimovieserika.ui.viewModel.MoviePopularViewModel
+import com.argm.rappimovieserika.ui.viewModel.MovieYearViewModel
+import com.argm.rappimovieserika.ui.viewModel.MovieLanguageViewModel
 import com.argm.rappimovieserika.ui.viewModel.MovieTopRatedViewModel
 import com.argm.rappimovieserika.ui.viewModel.MovieUpcomingViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -25,8 +25,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var view: View
     private val movieTopRatedViewModel: MovieTopRatedViewModel by viewModels()
     private val movieUpcomingViewModel: MovieUpcomingViewModel by viewModels()
-    private val moviePopularViewModel: MoviePopularViewModel by viewModels()
-    private val movieNowPlayingViewModel: MovieNowPlayingViewModel by viewModels()
+    private val movieLanguageViewModel: MovieLanguageViewModel by viewModels()
+    private val movieYearViewModel: MovieYearViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,14 +36,14 @@ class MainActivity : AppCompatActivity() {
 
         movieTopRatedViewModel.onCreate()
         movieUpcomingViewModel.onCreate()
-        movieNowPlayingViewModel.onCreate()
-        moviePopularViewModel.onCreate()
+        movieYearViewModel.onCreate()
+        movieLanguageViewModel.onCreate()
 
-        moviePopularViewModel.isLoading.observe(this, Observer{
+        movieLanguageViewModel.isLoading.observe(this, Observer{
             binding.progressRecomendadas.isVisible = it
         })
 
-        movieNowPlayingViewModel.isLoading.observe(this, Observer{
+        movieYearViewModel.isLoading.observe(this, Observer{
             binding.progressRecomendadas.isVisible = it
         })
 
@@ -65,50 +65,50 @@ class MainActivity : AppCompatActivity() {
 
         binding.rgButton.setOnCheckedChangeListener { radioGroup, i ->
             when (radioGroup.checkedRadioButtonId){
-                R.id.rbNowPlaying -> {
-                    binding.rbNowPlaying.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
-                    binding.rbPopular.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
+                R.id.rbYear -> {
+                    binding.rbYear.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
+                    binding.rbLanguage.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
 
-                    binding.rbNowPlaying.setTextColor(ContextCompat.getColor(view.context,
+                    binding.rbYear.setTextColor(ContextCompat.getColor(view.context,
                         R.color.black
                     ))
-                    binding.rbPopular.setTextColor(ContextCompat.getColor(view.context,
+                    binding.rbLanguage.setTextColor(ContextCompat.getColor(view.context,
                         R.color.white
                     ))
-                    movieNowPlayingViewModel.movies.observe(this, Observer {
-                        binding.rvRecomendadas.adapter = MovieAdapter(movieNowPlayingViewModel.movies.value!!)
+                    movieYearViewModel.movies.observe(this, Observer {
+                        binding.rvRecomendadas.adapter = MovieAdapter(movieYearViewModel.movies.value!!)
                     })
                 }
-                R.id.rbPopular -> {
-                    binding.rbNowPlaying.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
-                    binding.rbPopular.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
+                R.id.rbLanguage -> {
+                    binding.rbYear.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
+                    binding.rbLanguage.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
 
-                    binding.rbNowPlaying.setTextColor(ContextCompat.getColor(view.context,
+                    binding.rbYear.setTextColor(ContextCompat.getColor(view.context,
                         R.color.white
                     ))
-                    binding.rbPopular.setTextColor(ContextCompat.getColor(view.context,
+                    binding.rbLanguage.setTextColor(ContextCompat.getColor(view.context,
                         R.color.black
                     ))
-                    moviePopularViewModel.movies.observe(this, Observer {
-                        binding.rvRecomendadas.adapter = MovieAdapter(moviePopularViewModel.movies.value!!)
+                    movieLanguageViewModel.movies.observe(this, Observer {
+                        binding.rvRecomendadas.adapter = MovieAdapter(movieLanguageViewModel.movies.value!!)
                     })
                 }
                 else -> {
-                    binding.rbNowPlaying.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
-                    binding.rbPopular.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
+                    binding.rbYear.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
+                    binding.rbLanguage.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
 
-                    binding.rbNowPlaying.setTextColor(ContextCompat.getColor(view.context,
+                    binding.rbYear.setTextColor(ContextCompat.getColor(view.context,
                         R.color.white
                     ))
-                    binding.rbPopular.setTextColor(ContextCompat.getColor(view.context,
+                    binding.rbLanguage.setTextColor(ContextCompat.getColor(view.context,
                         R.color.black
                     ))
-                    moviePopularViewModel.movies.observe(this, Observer {
-                        binding.rvRecomendadas.adapter = MovieAdapter(moviePopularViewModel.movies.value!!)
+                    movieLanguageViewModel.movies.observe(this, Observer {
+                        binding.rvRecomendadas.adapter = MovieAdapter(movieLanguageViewModel.movies.value!!)
                     })
                 }
             }
         }
-        binding.rgButton.check(binding.rbPopular.id)
+        binding.rgButton.check(binding.rbLanguage.id)
     }
 }

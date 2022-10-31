@@ -26,9 +26,9 @@ class MovieRepository  @Inject constructor(
             }catch (e: Exception){
                 emptyList()
             }
-        }else if (type_movies==Constants.TYPE_MOVIES_POPULAR){
+        }else if (type_movies==Constants.TYPE_MOVIES_LANGUAGE){
             return try {
-                (api.getMoviesPopular()).results.map { it.toDomain(type_movies) }
+                (api.getMoviesForLanguage()).results.map { it.toDomain(type_movies) }
             }catch (e: Exception){
                 emptyList()
             }

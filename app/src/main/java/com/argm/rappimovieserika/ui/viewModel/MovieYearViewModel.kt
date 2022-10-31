@@ -5,14 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.argm.rappimovieserika.domain.model.Movie
 import com.argm.rappimovieserika.domain.usercase.MovieNowPlayingCU
-import com.argm.rappimovieserika.domain.usercase.MoviePopularCU
-import com.argm.rappimovieserika.domain.usercase.MovieTopRatedCU
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-class MovieNowPlayingViewModel @Inject constructor(
+class MovieYearViewModel @Inject constructor(
     private val movieCU : MovieNowPlayingCU
 ) : ViewModel() {
     //LiveData

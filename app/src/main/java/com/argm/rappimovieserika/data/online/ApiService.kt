@@ -60,10 +60,10 @@ class ApiService @Inject constructor(private val apiMovie : MovieClient, private
     /**
      * Obtener las peliculas en Populares
      */
-    suspend fun getMoviesPopular(): MoviesModel {
+    suspend fun getMoviesForLanguage(): MoviesModel {
         return withContext(Dispatchers.IO){
             try{
-                val response = apiMovie.getMoviesPopular()
+                val response = apiMovie.getMoviesLanguage()
                 (response.body() ?: emptyList<MovieModel>()) as MoviesModel
             }catch (e:Exception){
                 emptyList<MovieModel>() as MoviesModel
