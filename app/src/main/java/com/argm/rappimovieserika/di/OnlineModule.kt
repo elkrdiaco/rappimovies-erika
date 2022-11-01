@@ -1,6 +1,7 @@
 package com.argm.rappimovieserika.di
 
 import com.argm.rappimovieserika.core.Constants
+import com.argm.rappimovieserika.data.online.client.GeneroClient
 import com.argm.rappimovieserika.data.online.client.MovieClient
 import com.argm.rappimovieserika.data.online.client.VideoClient
 import dagger.Module
@@ -32,7 +33,13 @@ object OnlineModule {
 
     @Singleton
     @Provides
-    fun provideVideClient(retrofit: Retrofit): VideoClient {
+    fun provideVideoClient(retrofit: Retrofit): VideoClient {
         return retrofit.create(VideoClient::class.java)
+    }
+
+    @Singleton
+    @Provides
+    fun provideGenresClient(retrofit: Retrofit): GeneroClient {
+        return retrofit.create(GeneroClient::class.java)
     }
 }

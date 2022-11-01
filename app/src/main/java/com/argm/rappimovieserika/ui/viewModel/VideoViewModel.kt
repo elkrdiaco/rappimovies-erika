@@ -6,8 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.argm.rappimovieserika.domain.model.Video
 import com.argm.rappimovieserika.domain.usercase.VideoCU
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltViewModel
 class VideoViewModel @Inject constructor(

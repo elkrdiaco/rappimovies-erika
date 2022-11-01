@@ -26,9 +26,9 @@ class MovieRepository  @Inject constructor(
             }catch (e: Exception){
                 emptyList()
             }
-        }else if (type_movies==Constants.TYPE_MOVIES_POPULAR){
+        }else if (type_movies==Constants.TYPE_MOVIES_LANGUAGE){
             return try {
-                (api.getMoviesPopular()).results.map { it.toDomain(type_movies) }
+                (api.getMoviesForLanguage()).results.map { it.toDomain(type_movies) }
             }catch (e: Exception){
                 emptyList()
             }
@@ -49,7 +49,7 @@ class MovieRepository  @Inject constructor(
 
     suspend fun getMoviesFromDB(type_movies: Int?): List<Movie> {
         return try {
-            (dao.getAllMoviesDB()).map { it.toDomain(type_movies!!) }
+            (dao.getAllMoviesDB(type_movies!!)).map { it.toDomain(type_movies!!) }
         }catch (e: Exception){
             emptyList()
         }
@@ -59,7 +59,10 @@ class MovieRepository  @Inject constructor(
         dao.insertMoviesOnlyTypeDB(movies)
     }
 
-    suspend fun removeMoviesDB(movies: List<MovieEntity>){
+    /*suspend fun removeMoviesDB(movies: List<MovieEntity>){
         dao.deleteMoviesOnlyTypeDB(movies)
+    }*/
+    suspend fun removeMoviesForTypeDB(type: Int){
+        dao.deleteForTypeDB(type)
     }
 }

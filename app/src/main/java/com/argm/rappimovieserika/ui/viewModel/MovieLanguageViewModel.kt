@@ -1,21 +1,17 @@
 package com.argm.rappimovieserika.ui.viewModel
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.argm.rappimovieserika.data.model.VideosModel
 import com.argm.rappimovieserika.domain.model.Movie
-import com.argm.rappimovieserika.domain.model.Video
-import com.argm.rappimovieserika.domain.usercase.MoviePopularCU
-import com.argm.rappimovieserika.domain.usercase.MovieTopRatedCU
+import com.argm.rappimovieserika.domain.usercase.MovieLanguageCU
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltViewModel
-class MoviePopularViewModel @Inject constructor(
-    private val movieCU : MoviePopularCU
+class MovieLanguageViewModel @Inject constructor(
+    private val movieCU : MovieLanguageCU
 ) : ViewModel() {
     //LiveData
     val movies = MutableLiveData<List<Movie>>()

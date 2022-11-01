@@ -25,7 +25,8 @@ data class MovieEntity(
     @ColumnInfo(name="overview") val overview: String?,
     @ColumnInfo(name="release_date") val release_date: String?,
     @ColumnInfo(name="first_air_date") val first_air_date: String?,
-    @ColumnInfo(name="type") val type: Int
+    @ColumnInfo(name="type") val type: Int,
+    @ColumnInfo(name="genre_ids") val genre_ids: String
 )
 
 fun Movie.toDataBase(type: Int) = MovieEntity(
@@ -45,5 +46,6 @@ fun Movie.toDataBase(type: Int) = MovieEntity(
     overview=overview,
     release_date=release_date,
     first_air_date=first_air_date,
-    type=type
+    type=type,
+    genre_ids = genre_ids!!
 )

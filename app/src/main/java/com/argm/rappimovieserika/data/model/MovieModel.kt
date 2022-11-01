@@ -20,5 +20,6 @@ data class MovieModel(
     val adult: Boolean?,
     val overview: String?,
     val release_date: String?,
-    val first_air_date: String?
+    val first_air_date: String?,
+    val genre_ids: List<Int>?,
 ):Parcelable
