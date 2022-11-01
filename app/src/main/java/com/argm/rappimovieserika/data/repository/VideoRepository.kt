@@ -5,7 +5,6 @@ import com.argm.rappimovieserika.data.offline.entity.VideoEntity
 import com.argm.rappimovieserika.data.online.ApiService
 import com.argm.rappimovieserika.domain.model.Video
 import com.argm.rappimovieserika.domain.model.toDomain
-import retrofit2.http.Url
 import javax.inject.Inject
 
 class VideoRepository  @Inject constructor(

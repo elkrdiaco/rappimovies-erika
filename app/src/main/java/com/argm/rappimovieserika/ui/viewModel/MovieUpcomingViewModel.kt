@@ -6,8 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.argm.rappimovieserika.domain.model.Movie
 import com.argm.rappimovieserika.domain.usercase.MovieUpcomingCU
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltViewModel
 class MovieUpcomingViewModel @Inject constructor(
@@ -24,6 +24,8 @@ class MovieUpcomingViewModel @Inject constructor(
             if (!result.isNullOrEmpty()) {
                 movies.postValue(result)
             }
+
+
             isLoading.postValue(false)
         }
     }

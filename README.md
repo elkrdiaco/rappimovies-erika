@@ -26,9 +26,14 @@ candidato).
 4. Uso de buenas prácticas y escalabilidad.
 5. Pruebas Unitarias.
 Responda y escriba dentro de un archivo Readme las siguientes preguntas:
-1. ¿En qué consiste el principio de responsabilidad única? ¿Cuál es su propósito?
+1. ¿En qué consiste el principio de responsabilidad única? 
+    nos dice que un módulo tiene una única razón para cambiar
+¿Cuál es su propósito?
+    es una herramienta indispensable para proteger nuestro código frente a cambios, ya que implica que sólo debería haber un motivo por el que modificar una clase.
 2. ¿Qué características tiene, según su opinión, un “buen” código o código limpio?
+    es enfocado, no debe ser redundante, expresivo, extensible por otro desarrollador, facil de leer el codigo.
 3. Detalla cómo harías todo aquello que no hayas llegado a completar.
+    no quedo nada pendiente. Muchas Gracias
 Entregable:
 - Link de Github/Bitbucket/Gitlab/Otro o archivo comprimido del proyecto
 - Versión para instalar en dispositivos

@@ -9,7 +9,7 @@ class MovieUpcomingCU @Inject constructor(private val repository : MovieReposito
     suspend operator fun invoke(): List<Movie> {
         val movies = repository.getMoviesFromApi(Constants.TYPE_MOVIES_UPCOMING)
         return if (movies.isNotEmpty()){
-            repository.removeMoviesDB(movies.map { it.toDataBase(Constants.TYPE_MOVIES_UPCOMING) })
+            repository.removeMoviesForTypeDB(Constants.TYPE_MOVIES_UPCOMING)
             repository.insertMoviesDB(movies.map { it.toDataBase(Constants.TYPE_MOVIES_UPCOMING) })
             movies
         }else{

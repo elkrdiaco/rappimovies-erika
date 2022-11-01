@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.app.ActivityOptionsCompat
-import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.argm.rappimovieserika.R
 import com.argm.rappimovieserika.core.Constants
@@ -16,7 +15,6 @@ import com.argm.rappimovieserika.ui.view.activity.DetailActivity
 import com.bumptech.glide.Glide
 
 class MovieAdapter(private val movies : List<Movie>): RecyclerView.Adapter<MovieAdapter.MovieViewHolder>(){
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MovieViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         return MovieViewHolder(inflater.inflate(R.layout.poster, parent, false))
@@ -24,7 +22,7 @@ class MovieAdapter(private val movies : List<Movie>): RecyclerView.Adapter<Movie
 
     override fun onBindViewHolder(holder: MovieViewHolder, position: Int) {
         val item = movies[position]
-        holder.render(item)
+        holder.render(item,)
     }
 
     override fun getItemCount(): Int {

@@ -125,7 +125,7 @@
         <RadioButton
             android:layout_width="wrap_content"
             android:layout_height="32dp"
-            android:id="@+id/rbPopular"
+            android:id="@+id/rbLanguage"
             android:textAllCaps="false"
             android:paddingLeft="16dp"
             android:paddingRight="16dp"
@@ -138,7 +138,7 @@
 
         <RadioButton
             android:layout_width="wrap_content"
-            android:id="@+id/rbNowPlaying"
+            android:id="@+id/rbYear"
             android:layout_height="32dp"
             android:textAllCaps="false"
             android:paddingLeft="16dp"

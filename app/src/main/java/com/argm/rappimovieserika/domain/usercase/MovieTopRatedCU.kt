@@ -9,7 +9,7 @@ class MovieTopRatedCU @Inject constructor(private val repository : MovieReposito
     suspend operator fun invoke(): List<Movie> {
         val movies = repository.getMoviesFromApi(Constants.TYPE_MOVIES_TOP_RATED)
         return if (movies.isNotEmpty()){
-            repository.removeMoviesDB(movies.map { it.toDataBase(Constants.TYPE_MOVIES_TOP_RATED) })
+            repository.removeMoviesForTypeDB(Constants.TYPE_MOVIES_TOP_RATED)
             repository.insertMoviesDB(movies.map { it.toDataBase(Constants.TYPE_MOVIES_TOP_RATED) })
             movies
         }else{

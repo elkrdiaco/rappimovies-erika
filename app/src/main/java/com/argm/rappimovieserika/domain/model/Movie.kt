@@ -23,7 +23,8 @@ data class Movie(
     val overview: String?,
     val release_date: String?,
     val first_air_date: String?,
-    val type: Int?
+    val type: Int?,
+    val genre_ids: String
 ) : Parcelable
 
 fun MovieModel.toDomain(type: Int) = Movie(
@@ -43,7 +44,8 @@ fun MovieModel.toDomain(type: Int) = Movie(
     overview,
     release_date,
     first_air_date,
-    type
+    type,
+    genre_ids!!.joinToString()
 )
 
 fun MovieEntity.toDomain(type: Int) = Movie(
@@ -63,5 +65,6 @@ fun MovieEntity.toDomain(type: Int) = Movie(
     overview,
     release_date,
     first_air_date,
-    type
+    type,
+    genre_ids
 )
