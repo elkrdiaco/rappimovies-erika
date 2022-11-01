@@ -1,28 +1,28 @@
 package com.argm.rappimovieserika.ui.view.activity
 
-import android.content.Intent
 import android.graphics.Typeface
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import com.argm.rappimovieserika.R
 import com.argm.rappimovieserika.databinding.ActivityHome01Binding
+import com.argm.rappimovieserika.domain.model.Genero
 import com.argm.rappimovieserika.ui.view.adapter.MovieAdapter
-import com.argm.rappimovieserika.ui.viewModel.MovieYearViewModel
 import com.argm.rappimovieserika.ui.viewModel.MovieLanguageViewModel
 import com.argm.rappimovieserika.ui.viewModel.MovieTopRatedViewModel
 import com.argm.rappimovieserika.ui.viewModel.MovieUpcomingViewModel
+import com.argm.rappimovieserika.ui.viewModel.MovieYearViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHome01Binding
     private lateinit var view: View
+    private lateinit var genres: List<Genero>
     private val movieTopRatedViewModel: MovieTopRatedViewModel by viewModels()
     private val movieUpcomingViewModel: MovieUpcomingViewModel by viewModels()
     private val movieLanguageViewModel: MovieLanguageViewModel by viewModels()
@@ -56,11 +56,11 @@ class MainActivity : AppCompatActivity() {
         })
 
         movieTopRatedViewModel.movies.observe(this, Observer {
-            binding.rvPopulares.adapter = MovieAdapter(movieTopRatedViewModel.movies.value!!)
+            binding.rvPopulares.adapter = MovieAdapter(it!!)
         })
 
         movieUpcomingViewModel.movies.observe(this, Observer {
-            binding.rvEstrenos.adapter = MovieAdapter(movieUpcomingViewModel.movies.value!!)
+            binding.rvEstrenos.adapter = MovieAdapter(it!!)
         })
 
         binding.rgButton.setOnCheckedChangeListener { radioGroup, i ->
@@ -76,7 +76,7 @@ class MainActivity : AppCompatActivity() {
                         R.color.white
                     ))
                     movieYearViewModel.movies.observe(this, Observer {
-                        binding.rvRecomendadas.adapter = MovieAdapter(movieYearViewModel.movies.value!!)
+                        binding.rvRecomendadas.adapter = MovieAdapter(it!!)
                     })
                 }
                 R.id.rbLanguage -> {
@@ -90,7 +90,7 @@ class MainActivity : AppCompatActivity() {
                         R.color.black
                     ))
                     movieLanguageViewModel.movies.observe(this, Observer {
-                        binding.rvRecomendadas.adapter = MovieAdapter(movieLanguageViewModel.movies.value!!)
+                        binding.rvRecomendadas.adapter = MovieAdapter(it!!)
                     })
                 }
                 else -> {
@@ -104,7 +104,7 @@ class MainActivity : AppCompatActivity() {
                         R.color.black
                     ))
                     movieLanguageViewModel.movies.observe(this, Observer {
-                        binding.rvRecomendadas.adapter = MovieAdapter(movieLanguageViewModel.movies.value!!)
+                        binding.rvRecomendadas.adapter = MovieAdapter(it!!)
                     })
                 }
             }

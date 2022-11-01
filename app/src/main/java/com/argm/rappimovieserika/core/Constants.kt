@@ -2,9 +2,8 @@ package com.argm.rappimovieserika.core
 object Constants {
     //DOMINIO
     const val URL_API = "https://api.themoviedb.org/3/"
-
     //DB
-    const val VERSION_SQLITE = 1
+    const val VERSION_SQLITE = 2
     const val NAME_DB = "rappi_movies"
 
     //API
@@ -17,6 +16,7 @@ object Constants {
     const val URL_MOVIES_UPCOMING = URL_API + "movie/upcoming?api_key=$API_KEY"
     const val URL_MOVIES_LANGUAGE = URL_API + "discover/movie?api_key=$API_KEY&with_original_language=es&language=es-ES"
     const val URL_MOVIES_YEAR = URL_API + "discover/movie?api_key=$API_KEY&primary_release_year=2013"
+    const val URL_GENRES = URL_API + "genre/movie/list?api_key=$API_KEY"
     const val URL_GET_VIDEO = URL_API + "movie/{movie_id}/videos?api_key=$API_KEY"
     const val KEY_REPLACE_GET_VIDEO = "{movie_id}"
     const val URL_PATH_POSTER = "https://image.tmdb.org/t/p/w600_and_h900_bestv2/"

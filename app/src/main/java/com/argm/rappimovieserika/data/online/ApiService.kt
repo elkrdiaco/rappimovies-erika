@@ -1,21 +1,17 @@
 package com.argm.rappimovieserika.data.online
 
 import com.argm.rappimovieserika.core.Constants
-import com.argm.rappimovieserika.data.model.MovieModel
-import com.argm.rappimovieserika.data.model.MoviesModel
-import com.argm.rappimovieserika.data.model.VideoModel
-import com.argm.rappimovieserika.data.model.VideosModel
+import com.argm.rappimovieserika.data.model.*
+import com.argm.rappimovieserika.data.online.client.GeneroClient
 import com.argm.rappimovieserika.data.online.client.MovieClient
 import com.argm.rappimovieserika.data.online.client.VideoClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import retrofit2.http.Url
-import java.lang.Exception
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class ApiService @Inject constructor(private val apiMovie : MovieClient, private val apiVideo: VideoClient){
+class ApiService @Inject constructor(private val apiMovie : MovieClient, private val apiVideo: VideoClient, private val apiGeneros: GeneroClient){
     /**
      * Obtener las peliculas mas populares
      */
@@ -67,6 +63,20 @@ class ApiService @Inject constructor(private val apiMovie : MovieClient, private
                 (response.body() ?: emptyList<MovieModel>()) as MoviesModel
             }catch (e:Exception){
                 emptyList<MovieModel>() as MoviesModel
+            }
+        }
+    }
+
+    /**
+     * Obtener las Generos
+     */
+    suspend fun getGenres(): GenerosModel {
+        return withContext(Dispatchers.IO){
+            try{
+                val response = apiGeneros.getGenres()
+                (response.body() ?: emptyList<GeneroModel>()) as GenerosModel
+            }catch (e:Exception){
+                emptyList<GeneroModel>() as GenerosModel
             }
         }
     }
