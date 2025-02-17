@@ -8,6 +8,7 @@ plugins {
     id 'androidx.room'
 }
 
+def versionNumber = '1.0.0'
 android {
     namespace 'com.argm.rappimovieserika'
     compileSdk 35
@@ -32,7 +33,7 @@ android {
 
             applicationVariants.all { variant ->
                 variant.outputs.all { output ->
-                    output.outputFileName = "app-release.apk"
+                    output.outputFileName = "rappi-movies-${variant.name}-${versionNumber}.apk"
                 }
             }
         }
