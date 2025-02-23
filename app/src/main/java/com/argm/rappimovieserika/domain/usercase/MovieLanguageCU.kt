@@ -3,17 +3,22 @@ import com.argm.rappimovieserika.core.Constants
 import com.argm.rappimovieserika.data.offline.entity.toDataBase
 import com.argm.rappimovieserika.data.repository.MovieRepository
 import com.argm.rappimovieserika.domain.model.Movie
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
 
 class MovieLanguageCU @Inject constructor(private val repository : MovieRepository) {
-    suspend operator fun invoke(): List<Movie> {
-        val movies = repository.getMoviesFromApi(Constants.TYPE_MOVIES_LANGUAGE)
-        return if (movies.isNotEmpty()){
-            repository.removeMoviesForTypeDB(Constants.TYPE_MOVIES_LANGUAGE)
-            repository.insertMoviesDB(movies.map { it.toDataBase(Constants.TYPE_MOVIES_LANGUAGE) })
-            movies
-        }else{
-            repository.getMoviesFromDB(Constants.TYPE_MOVIES_LANGUAGE)
+    operator fun invoke(): Flow<List<Movie>> =  flow {
+        repository.getMoviesFromApi(Constants.TYPE_MOVIES_LANGUAGE).collect{
+            if (it.isNotEmpty()){
+                repository.removeMoviesForTypeDB(Constants.TYPE_MOVIES_LANGUAGE)
+                repository.insertMoviesDB(it.map { movie -> movie.toDataBase(Constants.TYPE_MOVIES_LANGUAGE) })
+                emit (it)
+            }else{
+                repository.getMoviesFromDB(Constants.TYPE_MOVIES_LANGUAGE).collect{ movies ->
+                    emit(movies)
+                }
+            }
         }
     }
 }

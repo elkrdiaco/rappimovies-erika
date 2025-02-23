@@ -1,5 +1,6 @@
 package com.argm.rappimovieserika.core
 object Constants {
+
     //DOMINIO
     const val URL_API = "https://api.themoviedb.org/3/"
     //DB
@@ -27,4 +28,6 @@ object Constants {
     const val TYPE_MOVIES_UPCOMING = 1
     const val TYPE_MOVIES_LANGUAGE = 2
     const val TYPE_MOVIES_YEAR = 3
+
+    const val SEPARATOR = " • "
 }

@@ -5,22 +5,31 @@ import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import com.argm.rappimovieserika.R
 import com.argm.rappimovieserika.core.Constants
+import com.argm.rappimovieserika.core.unsafeOkHttpClinet
 import com.argm.rappimovieserika.databinding.ActivityDetailBinding
 import com.argm.rappimovieserika.domain.model.Genero
 import com.argm.rappimovieserika.domain.model.Movie
 import com.argm.rappimovieserika.domain.model.Video
 import com.argm.rappimovieserika.ui.viewModel.GeneroViewModel
 import com.argm.rappimovieserika.ui.viewModel.VideoViewModel
-import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.squareup.picasso.Callback
+import com.squareup.picasso.OkHttp3Downloader
+import com.squareup.picasso.Picasso
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
 
 
 @AndroidEntryPoint
@@ -44,21 +53,24 @@ class DetailActivity : AppCompatActivity() {
         val movie = bundle?.getParcelable<Movie>("movie")!!
         videoViewModel.onCreate(movie.id!!)
         generoViewModel.onCreate()
-        generoViewModel.items.observe(this, Observer{
-            generos = it!!
-            val genre_ids : List<Int> = stringToArrayInt(movie.genre_ids)
-            binding.layoutAnimation.txtGeneros.text = null
-            for (i in genre_ids.indices){
-                val name : String? = searchGeneroForId(genre_ids[i], generos).name
-                if (name != ""){
-                    if (binding.layoutAnimation.txtGeneros.text.isEmpty()){
-                        binding.layoutAnimation.txtGeneros.text = name
-                    }else{
-                        binding.layoutAnimation.txtGeneros.text = binding.layoutAnimation.txtGeneros.text.toString() + " • " + name
+
+        lifecycleScope.launch {
+            generoViewModel.uiStates.collect{
+                generos = it.items
+                val genre_ids : List<Int> = stringToArrayInt(movie.genre_ids)
+                binding.layoutAnimation.txtGeneros.text = null
+                for (i in genre_ids.indices){
+                    val name : String? = searchGeneroForId(genre_ids[i], generos).name
+                    if (name != ""){
+                        if (binding.layoutAnimation.txtGeneros.text.isEmpty()){
+                            binding.layoutAnimation.txtGeneros.text = name
+                        }else{
+                            binding.layoutAnimation.txtGeneros.text = binding.layoutAnimation.txtGeneros.text.toString().plus(Constants.SEPARATOR).plus(name)
+                        }
                     }
                 }
             }
-        })
+        }
 
         bottomSheetBehavior = BottomSheetBehavior.from(binding.layoutAnimation.contentInfo)
 
@@ -86,12 +98,23 @@ class DetailActivity : AppCompatActivity() {
             }
         })
 
-        Glide
-            .with(this)
+        val picassoClient: OkHttpClient = unsafeOkHttpClinet.unsafeOkHttpClient
+        val picasso = Picasso.Builder(binding.imgPoster.context).downloader(OkHttp3Downloader(picassoClient)).build()
+        picasso.isLoggingEnabled = true;
+        picasso
             .load(Constants.URL_PATH_POSTER + movie.poster_path)
-            .centerCrop()
-            .into(binding.imgPoster)
+            .placeholder(R.color.black)
+            .into(binding.imgPoster, object : Callback {
+                override fun onSuccess() {
+                    binding.imgPoster.scaleType = ImageView.ScaleType.CENTER_CROP
+                }
 
+                override fun onError(e: Exception?) {
+                    Log.e("Antovict", e!!.message.toString())
+                    binding.imgPoster.scaleType = ImageView.ScaleType.CENTER
+                    binding.imgPoster.setImageResource(R.mipmap.ic_launcher_round)
+                }
+            })
         binding.layoutAnimation.chipAnio.text = movie.release_date!!.substring(0, 4)
         binding.layoutAnimation.chipIdioma.text = movie.original_language
         binding.layoutAnimation.chipPuntuacion.text = movie.vote_average.toString()
@@ -111,26 +134,29 @@ class DetailActivity : AppCompatActivity() {
             }
         })
 
-        videoViewModel.videos.observe(this, Observer {
-            var videos: List<Video> = videoViewModel.videos.value!!
-            for ( i in videos.indices){
-                if (videos[i].site?.uppercase().equals("YOUTUBE")){
-                    videoReproducir = videos[i]
-                    tieneVideo = true
-                    break
-                }
-            }
-        })
-        binding.layoutAnimation.btnVer.setOnClickListener(View.OnClickListener {
-            if (tieneVideo){
-                val intent = Intent(Intent.ACTION_VIEW)
-                intent.data = Uri.parse(Constants.URL_YOUTUBE + videoReproducir.key)
-                view.context.startActivity(intent)
-            }else{
-                Toast.makeText(view.context, "No tiene Trailer", Toast.LENGTH_LONG).show()
-            }
+        lifecycleScope.launch {
+            videoViewModel.uiStates.collect {
 
-        })
+                var videos: List<Video> = it.videos!!
+                for ( i in videos.indices){
+                    if (videos[i].site?.uppercase().equals("YOUTUBE")){
+                        videoReproducir = videos[i]
+                        tieneVideo = true
+                        break
+                    }
+                }
+                binding.layoutAnimation.btnVer.setOnClickListener(View.OnClickListener {
+                    if (tieneVideo){
+                        val intent = Intent(Intent.ACTION_VIEW)
+                        intent.data = Uri.parse(Constants.URL_YOUTUBE + videoReproducir.key)
+                        view.context.startActivity(intent)
+                    }else{
+                        Toast.makeText(view.context, "No tiene Trailer", Toast.LENGTH_LONG).show()
+                    }
+
+                })
+            }
+        }
 
     }
 

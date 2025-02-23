@@ -7,22 +7,23 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
-import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import com.argm.rappimovieserika.R
 import com.argm.rappimovieserika.databinding.ActivityHome01Binding
-import com.argm.rappimovieserika.domain.model.Genero
 import com.argm.rappimovieserika.ui.view.adapter.MovieAdapter
 import com.argm.rappimovieserika.ui.viewModel.MovieLanguageViewModel
 import com.argm.rappimovieserika.ui.viewModel.MovieTopRatedViewModel
 import com.argm.rappimovieserika.ui.viewModel.MovieUpcomingViewModel
 import com.argm.rappimovieserika.ui.viewModel.MovieYearViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHome01Binding
     private lateinit var view: View
-    private lateinit var genres: List<Genero>
     private val movieTopRatedViewModel: MovieTopRatedViewModel by viewModels()
     private val movieUpcomingViewModel: MovieUpcomingViewModel by viewModels()
     private val movieLanguageViewModel: MovieLanguageViewModel by viewModels()
@@ -33,79 +34,139 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityHome01Binding.inflate(layoutInflater)
         view = binding.root
         setContentView(view)
-
         movieTopRatedViewModel.onCreate()
         movieUpcomingViewModel.onCreate()
         movieYearViewModel.onCreate()
         movieLanguageViewModel.onCreate()
 
-        movieLanguageViewModel.isLoading.observe(this, Observer{
-            binding.progressRecomendadas.isVisible = it
-        })
+        lifecycleScope.launch {
+            movieLanguageViewModel.uiStates.collect {
+                binding.progressRecomendadas.isVisible = it.isLoading
+            }
+        }
 
-        movieYearViewModel.isLoading.observe(this, Observer{
-            binding.progressRecomendadas.isVisible = it
-        })
+        lifecycleScope.launch {
+            movieTopRatedViewModel.uiStates.collect {
+                binding.progressRated.isVisible = it.isLoading
+                binding.rvPopulares.adapter = MovieAdapter(it.movies)
+            }
+        }
 
-        movieUpcomingViewModel.isLoading.observe(this, Observer{
-            binding.progressEstrenos.isVisible = it
-        })
+        lifecycleScope.launch {
+            movieUpcomingViewModel.uiStates.collect {
+                binding.progressEstrenos.isVisible = it.isLoading
+                binding.rvEstrenos.adapter = MovieAdapter(it.movies)
+            }
+        }
 
-        movieTopRatedViewModel.isLoading.observe(this, Observer{
-            binding.progressRated.isVisible = it
-        })
-
-        movieTopRatedViewModel.movies.observe(this, Observer {
-            binding.rvPopulares.adapter = MovieAdapter(it!!)
-        })
-
-        movieUpcomingViewModel.movies.observe(this, Observer {
-            binding.rvEstrenos.adapter = MovieAdapter(it!!)
-        })
+        lifecycleScope.launch {
+            movieYearViewModel.uiStates.collect {
+                binding.progressRecomendadas.isVisible = it.isLoading
+            }
+        }
 
         binding.rgButton.setOnCheckedChangeListener { radioGroup, i ->
-            when (radioGroup.checkedRadioButtonId){
+            when (radioGroup.checkedRadioButtonId) {
                 R.id.rbYear -> {
-                    binding.rbYear.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
-                    binding.rbLanguage.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
+                    binding.rbYear.setTypeface(
+                        Typeface.createFromAsset(
+                            assets,
+                            "fonts/poppins.ttf"
+                        ), Typeface.BOLD
+                    );
+                    binding.rbLanguage.setTypeface(
+                        Typeface.createFromAsset(
+                            assets,
+                            "fonts/poppins.ttf"
+                        ), Typeface.NORMAL
+                    );
 
-                    binding.rbYear.setTextColor(ContextCompat.getColor(view.context,
-                        R.color.black
-                    ))
-                    binding.rbLanguage.setTextColor(ContextCompat.getColor(view.context,
-                        R.color.white
-                    ))
-                    movieYearViewModel.movies.observe(this, Observer {
-                        binding.rvRecomendadas.adapter = MovieAdapter(it!!)
-                    })
+                    binding.rbYear.setTextColor(
+                        ContextCompat.getColor(
+                            view.context,
+                            R.color.black
+                        )
+                    )
+                    binding.rbLanguage.setTextColor(
+                        ContextCompat.getColor(
+                            view.context,
+                            R.color.white
+                        )
+                    )
+                    lifecycleScope.launch {
+                        movieYearViewModel.uiStates.collect {
+                            binding.progressRecomendadas.isVisible = it.isLoading
+                            binding.rvRecomendadas.adapter = MovieAdapter(it.movies)
+                        }
+                    }
                 }
+
                 R.id.rbLanguage -> {
-                    binding.rbYear.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
-                    binding.rbLanguage.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
+                    binding.rbYear.setTypeface(
+                        Typeface.createFromAsset(
+                            assets,
+                            "fonts/poppins.ttf"
+                        ), Typeface.NORMAL
+                    );
+                    binding.rbLanguage.setTypeface(
+                        Typeface.createFromAsset(
+                            assets,
+                            "fonts/poppins.ttf"
+                        ), Typeface.BOLD
+                    );
 
-                    binding.rbYear.setTextColor(ContextCompat.getColor(view.context,
-                        R.color.white
-                    ))
-                    binding.rbLanguage.setTextColor(ContextCompat.getColor(view.context,
-                        R.color.black
-                    ))
-                    movieLanguageViewModel.movies.observe(this, Observer {
-                        binding.rvRecomendadas.adapter = MovieAdapter(it!!)
-                    })
+                    binding.rbYear.setTextColor(
+                        ContextCompat.getColor(
+                            view.context,
+                            R.color.white
+                        )
+                    )
+                    binding.rbLanguage.setTextColor(
+                        ContextCompat.getColor(
+                            view.context,
+                            R.color.black
+                        )
+                    )
+                    lifecycleScope.launch {
+                        movieYearViewModel.uiStates.collect {
+                            binding.progressRecomendadas.isVisible = it.isLoading
+                            binding.rvRecomendadas.adapter = MovieAdapter(it.movies)
+                        }
+                    }
                 }
-                else -> {
-                    binding.rbYear.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.NORMAL);
-                    binding.rbLanguage.setTypeface(Typeface.createFromAsset(assets, "fonts/poppins.ttf"), Typeface.BOLD);
 
-                    binding.rbYear.setTextColor(ContextCompat.getColor(view.context,
-                        R.color.white
-                    ))
-                    binding.rbLanguage.setTextColor(ContextCompat.getColor(view.context,
-                        R.color.black
-                    ))
-                    movieLanguageViewModel.movies.observe(this, Observer {
-                        binding.rvRecomendadas.adapter = MovieAdapter(it!!)
-                    })
+                else -> {
+                    binding.rbYear.setTypeface(
+                        Typeface.createFromAsset(
+                            assets,
+                            "fonts/poppins.ttf"
+                        ), Typeface.NORMAL
+                    );
+                    binding.rbLanguage.setTypeface(
+                        Typeface.createFromAsset(
+                            assets,
+                            "fonts/poppins.ttf"
+                        ), Typeface.BOLD
+                    );
+
+                    binding.rbYear.setTextColor(
+                        ContextCompat.getColor(
+                            view.context,
+                            R.color.white
+                        )
+                    )
+                    binding.rbLanguage.setTextColor(
+                        ContextCompat.getColor(
+                            view.context,
+                            R.color.black
+                        )
+                    )
+                    lifecycleScope.launch {
+                        movieYearViewModel.uiStates.collect {
+                            binding.progressRecomendadas.isVisible = it.isLoading
+                            binding.rvRecomendadas.adapter = MovieAdapter(it.movies)
+                        }
+                    }
                 }
             }
         }

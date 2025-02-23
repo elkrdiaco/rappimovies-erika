@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.argm.rappimovieserika.domain.model.Genero
 import com.argm.rappimovieserika.domain.usercase.GeneroCU
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -13,14 +14,19 @@ import javax.inject.Inject
 class GeneroViewModel @Inject constructor(
     private val cu : GeneroCU
 ) : ViewModel() {
-    //LiveData
-    val items = MutableLiveData<List<Genero>>()
+    val uiStates = MutableStateFlow(UiStates(items = emptyList()))
     fun onCreate() {
         viewModelScope.launch {
             val result = cu()
-            if (!result.isNullOrEmpty()) {
-                items.postValue(result)
+            result.collect{
+                if (it.isNotEmpty()) {
+                    uiStates.value = UiStates(items = it)
+                }
             }
         }
     }
+
+    data class UiStates(
+        val items: List<Genero> = emptyList()
+    )
 }

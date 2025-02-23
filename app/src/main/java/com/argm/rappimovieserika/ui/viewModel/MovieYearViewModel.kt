@@ -1,11 +1,11 @@
 package com.argm.rappimovieserika.ui.viewModel
 
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.argm.rappimovieserika.domain.model.Movie
 import com.argm.rappimovieserika.domain.usercase.MovieYearCU
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -13,18 +13,26 @@ import javax.inject.Inject
 class MovieYearViewModel @Inject constructor(
     private val movieCU : MovieYearCU
 ) : ViewModel() {
-    //LiveData
-    val movies = MutableLiveData<List<Movie>>()
-    val isLoading =  MutableLiveData<Boolean>()
+    val uiStates = MutableStateFlow(UiStates(
+        movies = emptyList(),
+        isLoading = false
+    ))
 
     fun onCreate() {
         viewModelScope.launch {
-            isLoading.postValue(true)
+            uiStates.value = UiStates(isLoading = true, movies = emptyList())
             val result = movieCU()
-            if (!result.isNullOrEmpty()) {
-                movies.postValue(result.subList(0,6))
+            result.collect {
+                if (it.isNotEmpty()) {
+                    uiStates.value = UiStates(isLoading = false, movies = it.subList(0, 6))
+                }else{
+                    uiStates.value = UiStates(isLoading = false, movies = emptyList())
+                }
             }
-            isLoading.postValue(false)
         }
     }
+    data class UiStates(
+        val movies: List<Movie> = emptyList(),
+        val isLoading: Boolean = false
+    )
 }

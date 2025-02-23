@@ -1,11 +1,11 @@
 package com.argm.rappimovieserika.ui.viewModel
 
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.argm.rappimovieserika.domain.model.Video
 import com.argm.rappimovieserika.domain.usercase.VideoCU
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -13,18 +13,28 @@ import javax.inject.Inject
 class VideoViewModel @Inject constructor(
     private val videoUseCase : VideoCU
 ) : ViewModel() {
-    //LiveData
-    val videos = MutableLiveData<List<Video>>()
-    val isLoading =  MutableLiveData<Boolean>()
+    val uiStates = MutableStateFlow(
+        UiStates(
+            videos = emptyList(),
+            isLoading = false
+        )
+    )
 
     fun onCreate(idMovie: Int) {
         viewModelScope.launch {
-            isLoading.postValue(true)
+            uiStates.value = UiStates(isLoading = true, videos = emptyList())
             val result = videoUseCase(idMovie)
-            if (!result.isNullOrEmpty()) {
-                videos.postValue(result)
+            result.collect {
+                if (it.isNotEmpty()) {
+                    uiStates.value = UiStates(isLoading = false, videos = it)
+                }else{
+                    uiStates.value = UiStates(isLoading = false, videos = emptyList())
+                }
             }
-            isLoading.postValue(false)
         }
     }
+    data class UiStates(
+        val videos: List<Video> = emptyList(),
+        val isLoading: Boolean = false
+    )
 }

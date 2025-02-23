@@ -64,9 +64,6 @@ dependencies {
     implementation 'androidx.activity:activity-ktx:1.10.0'
     implementation 'androidx.fragment:fragment-ktx:1.8.6'
 
-    //LiveData
-    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.8.7'
-
     //ViewModel
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7"
     //noinspection LifecycleAnnotationProcessorWithJava8
@@ -93,10 +90,10 @@ dependencies {
     implementation "androidx.room:room-ktx:$room_version"
     ksp "androidx.room:room-compiler:$room_version"
 
-    //Glide
-    def glide_version= "4.13.0"
-    implementation "com.github.bumptech.glide:glide:$glide_version"
-    ksp "com.github.bumptech.glide:compiler:$glide_version"
+    //Picasso
+    def picasso_version= "2.71828"
+    implementation "com.squareup.picasso:picasso:$picasso_version"
+
 
     //Test
     testImplementation 'junit:junit:4.13.2'

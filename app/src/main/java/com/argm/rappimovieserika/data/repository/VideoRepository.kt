@@ -5,25 +5,29 @@ import com.argm.rappimovieserika.data.offline.entity.VideoEntity
 import com.argm.rappimovieserika.data.online.ApiService
 import com.argm.rappimovieserika.domain.model.Video
 import com.argm.rappimovieserika.domain.model.toDomain
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
 
 class VideoRepository  @Inject constructor(
     private val api : ApiService,
     private val dao : VideoDao
     ){
-    suspend fun getVideosForIdApi(idMovie: Int): List<Video> {
-        return try {
-            (api.getVideosForID(idMovie)).results.map { it.toDomain(idMovie) }
+    fun getVideosForIdApi(idMovie: Int): Flow<List<Video>> = flow {
+        try {
+            api.getVideosForID(idMovie).collect{
+                emit(it.results.map { video -> video.toDomain(idMovie) })
+            }
         }catch (e: Exception){
-            emptyList()
+            emit (emptyList())
         }
     }
 
-    suspend fun getVideosForIdDB(idMovie: Int): List<Video> {
-        return try {
-            (dao.getAllVideosDB(idMovie)).map { it.toDomain(idMovie) }
+    fun getVideosForIdDB(idMovie: Int): Flow<List<Video>> = flow {
+        try {
+            emit (dao.getAllVideosDB(idMovie).map { it.toDomain(idMovie) })
         }catch (e: Exception){
-            emptyList()
+            emit (emptyList())
         }
     }
 
