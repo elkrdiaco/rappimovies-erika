@@ -1,6 +1,7 @@
 package com.argm.rappimovieserika.ui.view.activity
 
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
@@ -10,6 +11,7 @@ import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.graphics.drawable.toDrawable
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import com.argm.rappimovieserika.R
@@ -51,6 +53,7 @@ class DetailActivity : AppCompatActivity() {
         setContentView(view)
         val bundle = intent.extras
         val movie = bundle?.getParcelable<Movie>("movie")!!
+        val img = bundle.getParcelable<Bitmap>("img")!!
         videoViewModel.onCreate(movie.id!!)
         generoViewModel.onCreate()
 
@@ -97,16 +100,18 @@ class DetailActivity : AppCompatActivity() {
 
             }
         })
-
+        binding.imgPoster.setImageBitmap(img)
         val picassoClient: OkHttpClient = unsafeOkHttpClinet.unsafeOkHttpClient
         val picasso = Picasso.Builder(binding.imgPoster.context).downloader(OkHttp3Downloader(picassoClient)).build()
         picasso.isLoggingEnabled = true;
         picasso
             .load(Constants.URL_PATH_POSTER + movie.poster_path)
-            .placeholder(R.color.black)
+            .placeholder(binding.imgPoster.drawable)
+            .resize(360, 500)
+            .centerCrop()
             .into(binding.imgPoster, object : Callback {
                 override fun onSuccess() {
-                    binding.imgPoster.scaleType = ImageView.ScaleType.CENTER_CROP
+
                 }
 
                 override fun onError(e: Exception?) {
@@ -137,7 +142,7 @@ class DetailActivity : AppCompatActivity() {
         lifecycleScope.launch {
             videoViewModel.uiStates.collect {
 
-                var videos: List<Video> = it.videos!!
+                var videos: List<Video> = it.videos
                 for ( i in videos.indices){
                     if (videos[i].site?.uppercase().equals("YOUTUBE")){
                         videoReproducir = videos[i]

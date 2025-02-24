@@ -3,7 +3,9 @@ package com.argm.rappimovieserika.ui.view.adapter
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
+import android.graphics.Bitmap
+import android.graphics.drawable.Drawable
+import android.transition.Transition
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -19,12 +21,17 @@ import com.argm.rappimovieserika.databinding.PosterBinding
 import com.argm.rappimovieserika.domain.model.Movie
 import com.argm.rappimovieserika.ui.view.activity.DetailActivity
 import com.squareup.picasso.Callback
+import com.squareup.picasso.MemoryPolicy
+import com.squareup.picasso.NetworkPolicy
 import com.squareup.picasso.OkHttp3Downloader
 import com.squareup.picasso.Picasso
+import com.squareup.picasso.Target
 import okhttp3.OkHttpClient
+import android.util.Pair as UtilPair
 
 
-class MovieAdapter(private val movies : List<Movie>): RecyclerView.Adapter<MovieAdapter.MovieViewHolder>(){
+class MovieAdapter(private val movies: List<Movie>) :
+    RecyclerView.Adapter<MovieAdapter.MovieViewHolder>() {
     var ctx: Context? = null
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MovieViewHolder {
         val inflater = LayoutInflater.from(parent.context)
@@ -41,16 +48,19 @@ class MovieAdapter(private val movies : List<Movie>): RecyclerView.Adapter<Movie
         return movies.size
     }
 
-    class MovieViewHolder(val view: View):RecyclerView.ViewHolder(view) {
+    class MovieViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
         val binding = PosterBinding.bind(view)
 
-        fun render(movie: Movie){
+        fun render(movie: Movie) {
             val picassoClient: OkHttpClient = unsafeOkHttpClinet.unsafeOkHttpClient
-            val picasso = Picasso.Builder(binding.imgPoster.context).downloader(OkHttp3Downloader(picassoClient)).build()
+            val picasso = Picasso.Builder(binding.imgPoster.context)
+                .downloader(OkHttp3Downloader(picassoClient)).build()
             picasso.isLoggingEnabled = true;
             picasso
                 .load(Constants.URL_PATH_POSTER + movie.poster_path)
                 .placeholder(R.color.black)
+                .resize(180, 250)
+                .centerCrop()
                 .into(binding.imgPoster, object : Callback {
                     override fun onSuccess() {
                         binding.imgPoster.scaleType = ImageView.ScaleType.CENTER_CROP
@@ -65,9 +75,11 @@ class MovieAdapter(private val movies : List<Movie>): RecyclerView.Adapter<Movie
             binding.imgPoster.setOnClickListener(View.OnClickListener {
                 val detail = Intent(binding.imgPoster.context, DetailActivity::class.java)
                 detail.putExtra("movie", movie)
+                detail.putExtra("img", binding.imgPoster.drawable.toBitmap())
                 val options = ActivityOptionsCompat.makeSceneTransitionAnimation(
-                    binding.imgPoster.context as Activity, binding.imgPoster, "imgPoster")
-                binding.imgPoster.context.startActivity(detail, options.toBundle())
+                    binding.imgPoster.context as Activity, binding.imgPoster, "imgPoster"
+                )
+                (binding.imgPoster.context as Activity).startActivity(detail, options.toBundle())
             })
         }
     }

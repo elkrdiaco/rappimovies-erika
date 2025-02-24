@@ -15,7 +15,7 @@
                         android:type="linear">
                         <item
                             android:color="#00000000"
-                            android:offset="0" />
+                            android:offset="0.7" />
                         <item
                             android:color="#EE000000"
                             android:offset="1" />
